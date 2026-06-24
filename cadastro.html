@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - ENCANTO FEMININO</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">✨ ENCANTO FEMININO</h1>
+                <a href="index.html" class="btn-login">← Voltar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-page">
+        <div class="form-container">
+            <div class="form-box" style="background: white; padding: 45px 40px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);">
+                <h2>Crie sua conta ✨</h2>
+                <p class="subtitle">Cadastre-se para realizar seus agendamentos</p>
+
+                <form id="cadastroForm">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="cadNome" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="cadEmail" placeholder="seuemail@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="cadSenha" placeholder="Crie uma senha" required>
+                    </div>
+
+                    <button type="submit" class="btn-agendar">Cadastrar</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Já tem uma conta? <a href="login.html"><strong>Faça Login</strong></a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = 'https://oaepjartqabiqfvfdrxa.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hZXBqYXJ0cWFiaXFmdmZkcnhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzAyNzUsImV4cCI6MjA5NjYwNjI3NX0.kg3GCvE8qm63IVHbJi3c5ZPUPmURPZ9ejQPgMPLYhhc';
+
+    // Mudamos o nome da constante aqui para evitar o conflito
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('cadastroForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('cadNome').value.trim();
+        const email = document.getElementById('cadEmail').value.trim();
+        const senha = document.getElementById('cadSenha').value;
+
+        try {
+            // Usamos a nova constante aqui
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: senha,
+                options: {
+                    data: { nome_completo: nome }
+                }
+            });
+
+            if (error) throw error;
+
+            alert('✅ Cadastro realizado com sucesso!');
+            window.location.href = 'login.html';
+        } catch (error) {
+            alert('❌ Erro ao cadastrar: ' + error.message);
+        }
+    });
+</script>
+</body>
+</html>

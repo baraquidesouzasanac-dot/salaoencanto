@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ENCANTO FEMININO</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">✨ ENCANTO FEMININO</h1>
+                <a href="index.html" class="btn-login">← Voltar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-page">
+        <div class="form-container">
+            <div class="form-box">
+                <h2>Bem-vinda de volta ✨</h2>
+                <p class="subtitle">Faça login para agendar seus horários</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="seuemail@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Senha</label>
+                        <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <div class="forgot-link">
+                        <a href="esqueci-senha.html">Esqueci minha senha</a>
+                    </div>
+
+                    <button type="submit" class="btn-agendar">Entrar</button>
+                </form>
+
+                <div class="register-link">
+                    <p>Não tem conta? <a href="cadastro.html"><strong>Cadastre-se</strong></a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = 'https://oaepjartqabiqfvfdrxa.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hZXBqYXJ0cWFiaXFmdmZkcnhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzAyNzUsImV4cCI6MjA5NjYwNjI3NX0.kg3GCvE8qm63IVHbJi3c5ZPUPmURPZ9ejQPgMPLYhhc';
+
+    // Mudamos o nome da constante aqui também
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const senha = document.getElementById('loginSenha').value;
+
+        try {
+            // Usamos a nova constante aqui
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+            if (error) throw error;
+            
+            alert(`✅ Login realizado! Bem-vinda, ${data.user.user_metadata.nome_completo?.split(' ')[0] || 'Cliente'}!`);
+            window.location.href = 'index.html';
+        } catch (error) {
+            alert('❌ Email ou senha incorretos.');
+        }
+    });
+</script>
+</body>
+</html>

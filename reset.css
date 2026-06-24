@@ -1,0 +1,23 @@
+/* =============== RESET CSS =============== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
